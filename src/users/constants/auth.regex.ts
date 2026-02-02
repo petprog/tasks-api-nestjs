@@ -1,0 +1,6 @@
+export const AUTH_REGEX = {
+  PASSWORD_UPPERCASE: /[A-Z]/,
+  PASSWORD_LOWERCASE: /[a-z]/,
+  PASSWORD_NUMBER: /\d/,
+  PASSWORD_SPECIAL: /[^A-Za-z0-9]/,
+};

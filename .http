@@ -1,0 +1,136 @@
+### Variables
+@baseUrl = http://localhost:3000
+
+@contentType = application/json
+
+
+### basic request
+GET {{baseUrl}}
+
+### Create new task
+
+# @name createTask
+
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+Authorization: Bearer {{accessToken}}
+
+{
+    "title": "Meeting by 5",
+    "description": "Join meeting by 5pm",
+    "status": "OPEN",
+    "labels": [
+        {
+            "name": "idea" 
+        }
+    ]
+}
+
+### Set the task id
+@taskId = {{ createTask.response.body.id }}
+
+
+### Get all tasks
+# @name getAlltasks
+
+
+GET {{baseUrl}}/tasks?perPage=20&page=1&sortBy=title&sortOrder=DESC
+
+### Get all ongoing tasks
+
+# @name getOngoingTasks
+
+
+GET {{baseUrl}}/tasks?status=IN_PROGRESS
+
+### Get all completed tasks
+
+# @name getCompletedTasks
+
+GET {{baseUrl}}/tasks?status=DONE
+
+### Get all labels
+
+# @name getLabels
+
+GET {{baseUrl}}/tasks/labels?page=1&perPage=6
+
+### Get a task by id
+
+GET {{baseUrl}}/tasks/{{taskId}}
+
+### Update a task status by id
+
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: {{contentType}}
+
+{
+    "status": "IN_PROGRESS",
+    "labels": [
+        {
+            "name": "meeting"
+        } 
+    ]
+
+}
+
+### Delete a task by id
+
+DELETE  {{baseUrl}}/tasks/{{taskId}}
+
+
+### Add labels to tasks
+
+# @name addLabels
+
+POST {{baseUrl}}/tasks/{{taskId}}/labels
+Content-Type: {{contentType}}
+
+[
+    {
+        "name": "movie"
+    }   
+]
+
+### Remove labels to tasks
+
+# @name removeLabels
+
+DELETE {{baseUrl}}/tasks/{{taskId}}/labels
+Content-Type: {{contentType}}
+
+[
+    "meeting"
+]
+
+
+### Register a new user
+
+# @name Register
+
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+    "email": "test@example.com",
+    "name": "Taiwo Farinu",
+  "password": "AAaa11##"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "test@example.com",
+  "password": "AAaa11##"
+}
+
+### Store access token
+@accessToken = {{ login.response.body.accessToken }}
+
+### Get Profile
+# @name getProfile
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{accessToken}}
